@@ -1,0 +1,35 @@
+<h1>{{ object.title }}</h1>
+
+<p>{{ object.content }}</p>
+
+<hr>
+
+{% if object.cover_image %}
+<img src="{{ object.cover_image.url }}" width="500">
+{% endif %}
+
+<h3>Comments</h3>
+
+{% for comment in object.comments.all %}
+<p>
+{{ comment.author }} :
+{{ comment.body }}
+</p>
+{% endfor %}
+
+{% if user.is_authenticated %}
+
+<form method="POST"
+action="{% url 'add_comment' object.slug %}">
+
+{% csrf_token %}
+
+{{ comment_form.as_p }}
+
+<button type="submit">
+Comment
+</button>
+
+</form>
+
+{% endif %}

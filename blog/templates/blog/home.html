@@ -1,0 +1,19 @@
+<h1>All Posts</h1>
+
+{% for post in posts %}
+
+{% if post.cover_image %}
+<img src="{{ post.cover_image.url }}" width="300">
+{% endif %}
+
+<h2>
+<a href="{{ post.get_absolute_url }}">
+{{ post.title }}
+</a>
+</h2>
+
+<p>{{ post.excerpt }}</p>
+
+<hr>
+
+{% endfor %}
